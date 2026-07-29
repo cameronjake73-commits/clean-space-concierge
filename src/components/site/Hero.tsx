@@ -31,7 +31,7 @@ export function Hero() {
   }, [beds, baths, service]);
 
   // animated price
-  const [displayed, setDisplayed] = useState(price);
+  const [displayed, setDisplayed] = useState<number>(price);
   const prev = useRef(price);
   useEffect(() => {
     const from = prev.current;
