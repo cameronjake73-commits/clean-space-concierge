@@ -4,14 +4,12 @@ export function Reveal({
   children,
   delay = 0,
   className = "",
-  as: Tag = "div",
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
-  as?: keyof React.JSX.IntrinsicElements;
 }) {
-  const ref = useRef<HTMLElement | null>(null);
+  const ref = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -29,11 +27,10 @@ export function Reveal({
     io.observe(el);
     return () => io.disconnect();
   }, [delay]);
-  const Component = Tag as never;
   return (
-    <Component ref={ref as never} className={`reveal ${className}`}>
+    <div ref={ref} className={`reveal ${className}`}>
       {children}
-    </Component>
+    </div>
   );
 }
 
@@ -43,12 +40,11 @@ export function useCountUp(target: number, active: boolean, duration = 1600) {
     if (!active || !ref.current) return;
     const el = ref.current;
     const start = performance.now();
-    const from = 0;
     let raf = 0;
     const tick = (t: number) => {
       const p = Math.min(1, (t - start) / duration);
       const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(from + (target - from) * eased).toLocaleString();
+      el.textContent = Math.round(target * eased).toLocaleString();
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
