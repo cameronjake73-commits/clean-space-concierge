@@ -1,24 +1,62 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Nav } from "@/components/site/Nav";
+import { Footer } from "@/components/site/Footer";
+import { Hero } from "@/components/site/Hero";
+import { TrustStrip } from "@/components/site/TrustStrip";
+import { Calculator } from "@/components/site/Calculator";
+import { BeforeAfter } from "@/components/site/BeforeAfter";
+import { Comparison } from "@/components/site/Comparison";
+import { Checklist } from "@/components/site/Checklist";
+import { Loyalty } from "@/components/site/Loyalty";
+import { EcoSection } from "@/components/site/EcoSection";
+import { Timeline } from "@/components/site/Timeline";
+import { AreaMap } from "@/components/site/AreaMap";
+import { Stats } from "@/components/site/Stats";
+import { Testimonials } from "@/components/site/Testimonials";
+import { FAQ } from "@/components/site/FAQ";
+import { BookingSection } from "@/components/site/BookingSection";
+import { FloatingHelp } from "@/components/site/FloatingHelp";
+import { StickyCTA } from "@/components/site/StickyCTA";
+import { ExitIntent } from "@/components/site/ExitIntent";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Clean Space UK — Premium home cleaning in Cheshire" },
+      { name: "description", content: "Reliable local cleaners across Cheshire, Chester and Ellesmere Port. Transparent pricing, eco-friendly products, no deposit, pay only after you're happy." },
+      { property: "og:title", content: "Clean Space UK — Premium home cleaning in Cheshire" },
+      { property: "og:description", content: "Book online in seconds. No deposit. Eco products. Pay only after your clean." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Nav />
+      <main>
+        <Hero />
+        <TrustStrip />
+        <Calculator />
+        <BeforeAfter />
+        <Comparison />
+        <Checklist />
+        <Loyalty />
+        <EcoSection />
+        <Timeline />
+        <AreaMap />
+        <Stats />
+        <Testimonials />
+        <FAQ limit={8} />
+        <BookingSection />
+      </main>
+      <Footer />
+      <FloatingHelp />
+      <StickyCTA />
+      <ExitIntent />
+    </>
   );
 }
