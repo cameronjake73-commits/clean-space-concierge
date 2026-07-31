@@ -24,6 +24,7 @@ const TABS = [
     id: "regular",
     label: "Regular Clean",
     price: "from £70",
+    priceNote: "Weekly, fortnightly & monthly",
     intro: "Enjoy a consistently spotless home without the stress. Perfect for busy professionals, families and anyone who values their free time.",
     body: "Every regular clean uses 100% non-toxic eco-friendly products safe for children, babies, pets and allergy sufferers.",
     includes: ["Kitchen", "Bathrooms", "Bedrooms", "Living areas", "Dusting", "Vacuuming", "Mopping", "Mirrors", "Bins", "Arrival notification", "Same trusted cleaner whenever possible", "Secure payment after completion", "Cash or card accepted"],
@@ -32,9 +33,19 @@ const TABS = [
     id: "deep",
     label: "Deep Clean",
     price: "from £140",
+    priceNote: "One-off service",
     intro: "Our most comprehensive cleaning service. Ideal for seasonal resets, moving home or bringing a property back to its best.",
     body: "Choose a deep clean when it's been 3+ months since your last thorough clean, when you're moving in, or ahead of an event.",
     includes: ["Inside cupboards", "Oven", "Fridge", "Behind appliances", "Grout cleaning", "Limescale removal", "Skirting boards washed", "Window frames", "Light switches", "Door handles", "Wardrobes", "Cobweb removal", "Under furniture", "Deep sanitisation"],
+  },
+  {
+    id: "oneoff",
+    label: "One-off Clean",
+    price: "from £95",
+    priceNote: "Single visit",
+    intro: "A single visit whenever life gets busy — before guests arrive, after a party, or simply to reset the house.",
+    body: "All the care of a regular clean, with no commitment. Optional extras can be added at booking.",
+    includes: ["Kitchen", "Bathrooms", "Bedrooms", "Living areas", "Dusting", "Vacuuming", "Mopping", "Mirrors", "Bins", "Arrival notification", "Optional extras available", "Secure payment after completion"],
   },
   { id: "eot", label: "End of Tenancy", price: "Custom quote", intro: "Get your deposit back. Full property deep clean to letting-agent standard.", body: "Ideal for tenants moving out or landlords preparing for new tenants. Detailed checklist tailored to your inventory.", includes: ["Full property deep clean", "Oven & extractor", "Inside all cupboards", "Limescale removal", "Skirting & frames", "Carpet vacuum & spot treat", "Ready-for-inventory finish"] },
   { id: "commercial", label: "Commercial", price: "Custom quote", intro: "Reliable commercial cleaning that lets your team focus on the work.", body: "Flexible schedules, out-of-hours available. Request a bespoke quote for your space.", includes: ["Reception & shared areas", "Kitchens & breakout", "Bathrooms & sanitisation", "Meeting rooms", "Bins & recycling", "Flexible schedule"] },
@@ -81,9 +92,14 @@ function Services() {
 
           <div key={tab.id} className="animate-rise mt-8 grid gap-6 rounded-3xl border border-border bg-white p-6 shadow-soft sm:p-10 lg:grid-cols-[1.2fr_1fr]">
             <div>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <h2 className="text-3xl tracking-tight sm:text-4xl">{tab.label}</h2>
-                <span className="rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">{tab.price}</span>
+                <span className="rounded-2xl bg-primary-soft px-3 py-1.5 text-xs font-semibold text-primary">
+                  {tab.price}
+                  {"priceNote" in tab && tab.priceNote ? (
+                    <span className="ml-2 font-medium uppercase tracking-wider text-primary/70">{tab.priceNote}</span>
+                  ) : null}
+                </span>
               </div>
               <p className="mt-4 text-lg text-foreground/85">{tab.intro}</p>
               <p className="mt-3 text-muted-foreground">{tab.body}</p>
