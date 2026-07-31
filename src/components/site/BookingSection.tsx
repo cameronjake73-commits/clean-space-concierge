@@ -20,21 +20,45 @@ export function BookingSection() {
             </Reveal>
             <Reveal delay={140}>
               <p className="mt-5 max-w-md text-muted-foreground">
-                Five short fields. We'll text you back within the hour to confirm a time and cleaner —
+                Five short fields and you're done — then it's more free weekends and coming home to a
+                spotless house. We'll text you back within the hour to confirm a time and cleaner, and
                 you don't pay a penny until the job is done and you're happy.
               </p>
             </Reveal>
+            <Reveal delay={170}>
+              <ol className="mt-8 space-y-0">
+                {[
+                  "Choose service",
+                  "Property details",
+                  "Frequency",
+                  "Optional extras",
+                  "Choose date",
+                  "Confirmation",
+                ].map((s, i, arr) => (
+                  <li key={s} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
+                    <div className="flex flex-col items-center">
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary-soft text-[11px] font-semibold text-primary">
+                        {i + 1}
+                      </span>
+                      {i < arr.length - 1 && <span className="w-px flex-1 bg-border" />}
+                    </div>
+                    <span className={`min-w-0 text-sm text-foreground/85 ${i < arr.length - 1 ? "pb-4" : ""}`}>{s}</span>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
             <Reveal delay={200}>
               <ul className="mt-6 grid grid-cols-2 gap-2 text-sm text-foreground/85">
-                {["No deposit", "No hidden fees", "Eco products", "Same cleaner", "Fully insured", "Local team"].map((t) => (
-                  <li key={t} className="flex items-center gap-2">
-                    <span className="grid h-5 w-5 place-items-center rounded-full bg-primary/10 text-primary">✓</span>
-                    {t}
+                {["No deposit", "No hidden fees", "Eco products", "Same trusted cleaner", "Vetted cleaners", "Local team"].map((t) => (
+                  <li key={t} className="flex items-start gap-2">
+                    <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">✓</span>
+                    <span className="min-w-0">{t}</span>
                   </li>
                 ))}
               </ul>
             </Reveal>
           </div>
+
 
           <Reveal delay={120}>
             <form
