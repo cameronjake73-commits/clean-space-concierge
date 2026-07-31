@@ -11,8 +11,8 @@ import { Loyalty } from "@/components/site/Loyalty";
 import { EcoSection } from "@/components/site/EcoSection";
 import { Timeline } from "@/components/site/Timeline";
 import { AreaMap } from "@/components/site/AreaMap";
-import { Stats } from "@/components/site/Stats";
-import { Testimonials } from "@/components/site/Testimonials";
+import { TrustBadges } from "@/components/site/TrustBadges";
+
 import { FAQ } from "@/components/site/FAQ";
 import { BookingSection } from "@/components/site/BookingSection";
 import { FloatingHelp } from "@/components/site/FloatingHelp";
@@ -48,8 +48,8 @@ function Home() {
         <EcoSection />
         <Timeline />
         <AreaMap />
-        <Stats />
-        <Testimonials />
+        <TrustBadges />
+
         <FAQ limit={8} />
         <BookingSection />
       </main>

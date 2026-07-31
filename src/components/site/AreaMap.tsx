@@ -4,10 +4,9 @@ import { Reveal } from "./Reveal";
 const AREAS = [
   { name: "Chester", top: "40%", left: "35%", note: "Now accepting bookings" },
   { name: "Ellesmere Port", top: "22%", left: "30%", note: "Same-week availability" },
-  { name: "Cheshire", top: "55%", left: "55%", note: "Weekly & fortnightly" },
-  { name: "Frodsham", top: "48%", left: "48%", note: "Bookings open" },
-  { name: "Northwich", top: "62%", left: "68%", note: "Bookings open" },
+  { name: "Cheshire", top: "58%", left: "58%", note: "Weekly, fortnightly & monthly" },
 ];
+
 
 export function AreaMap() {
   const [active, setActive] = useState<number | null>(null);

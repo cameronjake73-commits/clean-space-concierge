@@ -15,7 +15,7 @@ const CANNED = [
   },
   {
     q: "What areas do you cover?",
-    a: "Cheshire, Chester, Ellesmere Port and surrounding villages including Frodsham and Northwich.",
+    a: "Chester, Ellesmere Port and the surrounding Cheshire area.",
   },
   {
     q: "How do I pay?",

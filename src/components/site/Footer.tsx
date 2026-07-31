@@ -27,11 +27,11 @@ export function Footer() {
 
           <FooterCol title="Services" items={[
             { label: "Regular Clean", to: "/services" },
+            { label: "One-off Clean", to: "/services" },
             { label: "Deep Clean", to: "/services" },
             { label: "End of Tenancy", to: "/services" },
-            { label: "Commercial", to: "/services" },
-            { label: "Airbnb Turnarounds", to: "/services" },
           ]} />
+
 
           <FooterCol title="Areas" items={[
             { label: "Chester", to: "/contact" },

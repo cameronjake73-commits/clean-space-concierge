@@ -7,18 +7,29 @@ const PRICES = {
     "1-1": 70, "1-2": 85, "2-1": 90, "2-2": 105,
     "3-1": 115, "3-2": 130, "4-1": 140, "4-2": 155,
   },
+  oneoff: {
+    "1-1": 95, "1-2": 110, "2-1": 120, "2-2": 140,
+    "3-1": 155, "3-2": 175, "4-1": 190, "4-2": 215,
+  },
   deep: {
     "1-1": 140, "1-2": 160, "2-1": 170, "2-2": 190,
     "3-1": 210, "3-2": 240, "4-1": 260, "4-2": 295,
   },
 } as const;
 
-type ServiceType = "regular" | "deep";
+type ServiceType = "regular" | "oneoff" | "deep";
+
+const SERVICE_LABEL: Record<ServiceType, string> = {
+  regular: "Regular clean",
+  oneoff: "One-off clean",
+  deep: "Deep clean",
+};
 
 export function Hero() {
   const [beds, setBeds] = useState<1 | 2 | 3 | 4>(2);
   const [baths, setBaths] = useState<1 | 2>(1);
   const [service, setService] = useState<ServiceType>("regular");
+
 
   const price = useMemo(() => {
     const key = `${beds}-${baths}` as keyof typeof PRICES.regular;
@@ -26,9 +37,10 @@ export function Hero() {
   }, [beds, baths, service]);
 
   const duration = useMemo(() => {
-    const base = service === "deep" ? 3 : 2;
+    const base = service === "deep" ? 3 : service === "oneoff" ? 2.5 : 2;
     return base + beds * 0.5 + baths * 0.25;
   }, [beds, baths, service]);
+
 
   // animated price
   const [displayed, setDisplayed] = useState<number>(price);
@@ -75,10 +87,11 @@ export function Hero() {
             </Reveal>
             <Reveal delay={160}>
               <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
-                Reliable local cleaners across Cheshire with transparent pricing,
-                eco-friendly products and payment only after you're happy.
+                Get your weekends back. Vetted local cleaners across Cheshire, transparent pricing,
+                eco-friendly products — and you only pay once you're happy.
               </p>
             </Reveal>
+
             <Reveal delay={240}>
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a href="#book" className="btn-primary">
@@ -93,11 +106,12 @@ export function Hero() {
             <Reveal delay={320}>
               <ul className="mt-8 grid max-w-lg grid-cols-2 gap-x-6 gap-y-3 text-sm text-foreground/80 sm:grid-cols-4">
                 {[
-                  ["★★★★★", "Trusted locally"],
+                  ["Vetted", "Every cleaner checked"],
                   ["No deposit", "0% upfront"],
                   ["Eco", "Non-toxic products"],
                   ["Pay after", "When you're happy"],
                 ].map(([a, b]) => (
+
                   <li key={a} className="flex flex-col">
                     <span className="text-sm font-semibold text-foreground">{a}</span>
                     <span className="text-xs text-muted-foreground">{b}</span>
@@ -166,23 +180,24 @@ export function Hero() {
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    {beds}-bed · {baths}-bath · {service === "deep" ? "Deep clean" : "Regular clean"}
+                    {beds}-bed · {baths}-bath · {SERVICE_LABEL[service]}
                   </p>
 
                   {/* Toggle */}
-                  <div className="mt-5 grid grid-cols-2 rounded-full bg-secondary p-1 text-xs font-semibold">
-                    {(["regular", "deep"] as const).map((s) => (
+                  <div className="mt-5 grid grid-cols-3 rounded-full bg-secondary p-1 text-xs font-semibold">
+                    {(["regular", "oneoff", "deep"] as const).map((s) => (
                       <button
                         key={s}
                         onClick={() => setService(s)}
-                        className={`rounded-full px-3 py-2 transition ${
+                        className={`rounded-full px-2 py-2 transition duration-200 ${
                           service === s ? "bg-white text-primary shadow-sm" : "text-muted-foreground"
                         }`}
                       >
-                        {s === "regular" ? "Regular" : "Deep"}
+                        {s === "regular" ? "Regular" : s === "oneoff" ? "One-off" : "Deep"}
                       </button>
                     ))}
                   </div>
+
 
                   {/* Selectors */}
                   <div className="mt-4 space-y-3">

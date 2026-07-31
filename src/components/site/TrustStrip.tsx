@@ -1,14 +1,15 @@
 const items = [
   "Eco-friendly products",
-  "Fully insured cleaners",
-  "Payment after cleaning",
+  "Insurance in place before your first clean",
+  "Professionally vetted cleaners",
+  "Secure payment after completion",
   "No hidden charges",
-  "Same trusted cleaner",
-  "Satisfaction guaranteed",
+  "Same trusted cleaner whenever possible",
+  "100% satisfaction guarantee",
   "Local Cheshire business",
-  "Friendly support",
-  "Weekly & fortnightly",
+  "More free weekends",
 ];
+
 
 export function TrustStrip() {
   const row = [...items, ...items];

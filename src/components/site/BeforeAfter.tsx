@@ -33,7 +33,7 @@ export function BeforeAfter() {
           </Reveal>
           <Reveal delay={140}>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Drag the handle. Genuine transformations from homes across Cheshire.
+              Drag the handle. Illustrative examples of the standard we clean to — not customer photographs.
             </p>
           </Reveal>
         </div>
