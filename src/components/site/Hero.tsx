@@ -7,18 +7,29 @@ const PRICES = {
     "1-1": 70, "1-2": 85, "2-1": 90, "2-2": 105,
     "3-1": 115, "3-2": 130, "4-1": 140, "4-2": 155,
   },
+  oneoff: {
+    "1-1": 95, "1-2": 110, "2-1": 120, "2-2": 140,
+    "3-1": 155, "3-2": 175, "4-1": 190, "4-2": 215,
+  },
   deep: {
     "1-1": 140, "1-2": 160, "2-1": 170, "2-2": 190,
     "3-1": 210, "3-2": 240, "4-1": 260, "4-2": 295,
   },
 } as const;
 
-type ServiceType = "regular" | "deep";
+type ServiceType = "regular" | "oneoff" | "deep";
+
+const SERVICE_LABEL: Record<ServiceType, string> = {
+  regular: "Regular clean",
+  oneoff: "One-off clean",
+  deep: "Deep clean",
+};
 
 export function Hero() {
   const [beds, setBeds] = useState<1 | 2 | 3 | 4>(2);
   const [baths, setBaths] = useState<1 | 2>(1);
   const [service, setService] = useState<ServiceType>("regular");
+
 
   const price = useMemo(() => {
     const key = `${beds}-${baths}` as keyof typeof PRICES.regular;
