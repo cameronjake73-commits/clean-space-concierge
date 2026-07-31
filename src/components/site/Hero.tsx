@@ -37,9 +37,10 @@ export function Hero() {
   }, [beds, baths, service]);
 
   const duration = useMemo(() => {
-    const base = service === "deep" ? 3 : 2;
+    const base = service === "deep" ? 3 : service === "oneoff" ? 2.5 : 2;
     return base + beds * 0.5 + baths * 0.25;
   }, [beds, baths, service]);
+
 
   // animated price
   const [displayed, setDisplayed] = useState<number>(price);
@@ -177,23 +178,24 @@ export function Hero() {
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    {beds}-bed · {baths}-bath · {service === "deep" ? "Deep clean" : "Regular clean"}
+                    {beds}-bed · {baths}-bath · {SERVICE_LABEL[service]}
                   </p>
 
                   {/* Toggle */}
-                  <div className="mt-5 grid grid-cols-2 rounded-full bg-secondary p-1 text-xs font-semibold">
-                    {(["regular", "deep"] as const).map((s) => (
+                  <div className="mt-5 grid grid-cols-3 rounded-full bg-secondary p-1 text-xs font-semibold">
+                    {(["regular", "oneoff", "deep"] as const).map((s) => (
                       <button
                         key={s}
                         onClick={() => setService(s)}
-                        className={`rounded-full px-3 py-2 transition ${
+                        className={`rounded-full px-2 py-2 transition duration-200 ${
                           service === s ? "bg-white text-primary shadow-sm" : "text-muted-foreground"
                         }`}
                       >
-                        {s === "regular" ? "Regular" : "Deep"}
+                        {s === "regular" ? "Regular" : s === "oneoff" ? "One-off" : "Deep"}
                       </button>
                     ))}
                   </div>
+
 
                   {/* Selectors */}
                   <div className="mt-4 space-y-3">
