@@ -113,12 +113,12 @@ function Card({
         featured ? "border-primary/40 bg-gradient-to-br from-white to-primary-soft/60" : ""
       }`}
     >
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+      <div className="flex flex-col-reverse items-start gap-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto]">
         <div className="min-w-0">
           <h3 className="text-2xl tracking-tight">{title}</h3>
           <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
         </div>
-        <div className="shrink-0 rounded-2xl bg-primary-soft px-3 py-2 text-right">
+        <div className="shrink-0 rounded-2xl bg-primary-soft px-3 py-2 text-left sm:text-right">
           <span className="block text-xs font-semibold text-primary">{price}</span>
           <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-wider text-primary/70">{priceNote}</span>
         </div>
