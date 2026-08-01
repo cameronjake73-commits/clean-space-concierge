@@ -1,36 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { Reveal } from "./Reveal";
-
-type Service = "regular" | "oneoff" | "deep";
-
-const PRICES: Record<Service, Record<string, number>> = {
-  regular: {
-    "1-1": 70, "1-2": 85, "2-1": 90, "2-2": 105,
-    "3-1": 115, "3-2": 130, "4-1": 140, "4-2": 155,
-  },
-  oneoff: {
-    "1-1": 95, "1-2": 110, "2-1": 120, "2-2": 140,
-    "3-1": 155, "3-2": 175, "4-1": 190, "4-2": 215,
-  },
-  deep: {
-    "1-1": 140, "1-2": 160, "2-1": 170, "2-2": 190,
-    "3-1": 210, "3-2": 240, "4-1": 260, "4-2": 295,
-  },
-};
-
-const SERVICE_LABEL: Record<Service, string> = {
-  regular: "Regular clean",
-  oneoff: "One-off clean",
-  deep: "Deep clean",
-};
-
-type Frequency = "weekly" | "fortnightly" | "monthly";
-
-const FREQUENCY: { id: Frequency; label: string; note: string; multiplier: number }[] = [
-  { id: "weekly", label: "Weekly", note: "Least build-up between visits — best value per clean", multiplier: 0.95 },
-  { id: "fortnightly", label: "Fortnightly", note: "Most popular — the balance most homes settle on", multiplier: 1 },
-  { id: "monthly", label: "Monthly", note: "More time between visits means more work, so slightly more", multiplier: 1.1 },
-];
+import {
+  BEDROOM_OPTIONS,
+  BATHROOM_OPTIONS,
+  FREQUENCIES,
+  SERVICE_LABEL,
+  bathOptionsFor,
+  getPrice,
+  isAvailable,
+  type Frequency,
+  type Service,
+} from "@/lib/pricing";
 
 const EXTRAS: { id: string; label: string; price: number }[] = [
   { id: "oven", label: "Inside oven", price: 35 },
@@ -55,12 +35,18 @@ export function Calculator() {
   const extrasAllowed = service !== "deep";
   const activeExtras = extrasAllowed ? extras : [];
 
-  const base = useMemo(() => {
-    const raw = PRICES[service][`${beds}-${baths}`];
-    if (service !== "regular") return raw;
-    const m = FREQUENCY.find((f) => f.id === frequency)!.multiplier;
-    return Math.round(raw * m);
-  }, [beds, baths, service, frequency]);
+  // Keep bathrooms valid for the chosen bedroom count / service
+  useEffect(() => {
+    if (!isAvailable(service, beds, baths)) {
+      const opts = bathOptionsFor(service, beds);
+      if (opts.length) setBaths(opts[opts.length - 1]!);
+    }
+  }, [service, beds, baths]);
+
+  const base = useMemo(
+    () => getPrice(service, beds, baths, frequency) ?? 0,
+    [beds, baths, service, frequency]
+  );
 
   const extrasTotal = useMemo(
     () => activeExtras.reduce((sum, id) => sum + (EXTRAS.find((e) => e.id === id)?.price ?? 0), 0),
@@ -145,8 +131,14 @@ export function Calculator() {
                 )}
                 {step === 1 && (
                   <FlowStep title="Tell us about your home" subtitle="We size the clean around the property.">
-                    <ChipGroup options={[1, 2, 3, 4]} value={beds} onChange={setBeds} label="Bedrooms" />
-                    <ChipGroup options={[1, 2]} value={baths} onChange={setBaths} label="Bathrooms" />
+                    <ChipGroup options={BEDROOM_OPTIONS} value={beds} onChange={setBeds} label="Bedrooms" />
+                    <ChipGroup
+                      options={BATHROOM_OPTIONS}
+                      value={baths}
+                      onChange={setBaths}
+                      label="Bathrooms"
+                      disabled={BATHROOM_OPTIONS.filter((b) => !isAvailable(service, beds, b))}
+                    />
                     <StepFooter onBack={() => setStep(0)} onNext={() => setStep(2)} />
                   </FlowStep>
                 )}
@@ -161,8 +153,8 @@ export function Calculator() {
                   >
                     {service === "regular" ? (
                       <div className="grid gap-2">
-                        {FREQUENCY.map((f) => {
-                          const raw = PRICES.regular[`${beds}-${baths}`];
+                        {FREQUENCIES.map((f) => {
+                          const p = getPrice("regular", beds, baths, f.id);
                           return (
                             <button
                               key={f.id}
@@ -178,7 +170,7 @@ export function Calculator() {
                                   {f.label}
                                 </span>
                                 <span className="shrink-0 text-sm font-semibold text-foreground">
-                                  £{Math.round(raw * f.multiplier)}
+                                  {p !== null ? `£${p}` : "—"}
                                 </span>
                               </div>
                               <p className="mt-1 text-xs text-muted-foreground">{f.note}</p>
@@ -314,24 +306,43 @@ function FlowStep({ title, subtitle, children }: { title: string; subtitle: stri
   );
 }
 
-function ChipGroup({ options, value, onChange, label }: { options: number[]; value: number; onChange: (v: number) => void; label: string }) {
+function ChipGroup({
+  options,
+  value,
+  onChange,
+  label,
+  disabled = [],
+}: {
+  options: number[];
+  value: number;
+  onChange: (v: number) => void;
+  label: string;
+  disabled?: number[];
+}) {
   return (
     <div>
       <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
-      <div className="grid grid-cols-4 gap-2 sm:gap-3">
-        {options.map((o) => (
-          <button
-            key={o}
-            onClick={() => onChange(o)}
-            className={`aspect-square rounded-2xl border text-lg font-semibold transition duration-200 ${
-              value === o
-                ? "border-primary bg-primary text-primary-foreground shadow-lift"
-                : "border-border bg-white text-foreground hover:-translate-y-0.5 hover:border-primary/40"
-            }`}
-          >
-            {o}
-          </button>
-        ))}
+      <div className="grid grid-cols-5 gap-2 sm:gap-3">
+        {options.map((o) => {
+          const off = disabled.includes(o);
+          return (
+            <button
+              key={o}
+              onClick={() => !off && onChange(o)}
+              disabled={off}
+              title={off ? "Not available for this property size — get in touch for a quote" : undefined}
+              className={`aspect-square rounded-2xl border text-lg font-semibold transition duration-200 ${
+                off
+                  ? "cursor-not-allowed border-border/60 bg-secondary/60 text-muted-foreground/50"
+                  : value === o
+                    ? "border-primary bg-primary text-primary-foreground shadow-lift"
+                    : "border-border bg-white text-foreground hover:-translate-y-0.5 hover:border-primary/40"
+              }`}
+            >
+              {o}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

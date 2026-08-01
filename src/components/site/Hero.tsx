@@ -1,40 +1,28 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import hero from "@/assets/hero.jpg";
 import { Reveal } from "./Reveal";
-
-const PRICES = {
-  regular: {
-    "1-1": 70, "1-2": 85, "2-1": 90, "2-2": 105,
-    "3-1": 115, "3-2": 130, "4-1": 140, "4-2": 155,
-  },
-  oneoff: {
-    "1-1": 95, "1-2": 110, "2-1": 120, "2-2": 140,
-    "3-1": 155, "3-2": 175, "4-1": 190, "4-2": 215,
-  },
-  deep: {
-    "1-1": 140, "1-2": 160, "2-1": 170, "2-2": 190,
-    "3-1": 210, "3-2": 240, "4-1": 260, "4-2": 295,
-  },
-} as const;
-
-type ServiceType = "regular" | "oneoff" | "deep";
-
-const SERVICE_LABEL: Record<ServiceType, string> = {
-  regular: "Regular clean",
-  oneoff: "One-off clean",
-  deep: "Deep clean",
-};
+import {
+  BATHROOM_OPTIONS,
+  BEDROOM_OPTIONS,
+  SERVICE_LABEL,
+  getPrice,
+  isAvailable,
+  type Service as ServiceType,
+} from "@/lib/pricing";
 
 export function Hero() {
-  const [beds, setBeds] = useState<1 | 2 | 3 | 4>(2);
-  const [baths, setBaths] = useState<1 | 2>(1);
+  const [beds, setBeds] = useState<number>(2);
+  const [baths, setBaths] = useState<number>(1);
   const [service, setService] = useState<ServiceType>("regular");
 
+  useEffect(() => {
+    if (!isAvailable(service, beds, baths)) setBaths(1);
+  }, [service, beds, baths]);
 
-  const price = useMemo(() => {
-    const key = `${beds}-${baths}` as keyof typeof PRICES.regular;
-    return PRICES[service][key];
-  }, [beds, baths, service]);
+  const price = useMemo(
+    () => getPrice(service, beds, baths, "fortnightly") ?? 0,
+    [beds, baths, service]
+  );
 
   const duration = useMemo(() => {
     const base = service === "deep" ? 3 : service === "oneoff" ? 2.5 : 2;
@@ -201,8 +189,14 @@ export function Hero() {
 
                   {/* Selectors */}
                   <div className="mt-4 space-y-3">
-                    <Selector label="Bedrooms" options={[1, 2, 3, 4]} value={beds} onChange={(v) => setBeds(v as 1 | 2 | 3 | 4)} />
-                    <Selector label="Bathrooms" options={[1, 2]} value={baths} onChange={(v) => setBaths(v as 1 | 2)} />
+                    <Selector label="Bedrooms" options={BEDROOM_OPTIONS} value={beds} onChange={setBeds} />
+                    <Selector
+                      label="Bathrooms"
+                      options={BATHROOM_OPTIONS}
+                      value={baths}
+                      onChange={setBaths}
+                      disabled={BATHROOM_OPTIONS.filter((b) => !isAvailable(service, beds, b))}
+                    />
                   </div>
 
                   <a href="#book" className="btn-primary mt-5 w-full">
@@ -235,30 +229,38 @@ function Selector({
   options,
   value,
   onChange,
+  disabled = [],
 }: {
   label: string;
   options: number[];
   value: number;
   onChange: (v: number) => void;
+  disabled?: number[];
 }) {
   return (
     <div>
       <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
-      <div className="grid grid-cols-4 gap-1.5">
-        {options.map((o) => (
-          <button
-            key={o}
-            onClick={() => onChange(o)}
-            className={`rounded-xl border py-2 text-sm font-semibold transition ${
-              value === o
-                ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                : "border-border bg-white text-foreground hover:border-primary/40"
-            }`}
-          >
-            {o}
-          </button>
-        ))}
-        {Array.from({ length: 4 - options.length }).map((_, i) => (
+      <div className="grid grid-cols-5 gap-1.5">
+        {options.map((o) => {
+          const off = disabled.includes(o);
+          return (
+            <button
+              key={o}
+              onClick={() => !off && onChange(o)}
+              disabled={off}
+              className={`rounded-xl border py-2 text-sm font-semibold transition ${
+                off
+                  ? "cursor-not-allowed border-border/60 bg-secondary/60 text-muted-foreground/50"
+                  : value === o
+                    ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                    : "border-border bg-white text-foreground hover:border-primary/40"
+              }`}
+            >
+              {o}
+            </button>
+          );
+        })}
+        {Array.from({ length: Math.max(0, 5 - options.length) }).map((_, i) => (
           <span key={i} />
         ))}
       </div>

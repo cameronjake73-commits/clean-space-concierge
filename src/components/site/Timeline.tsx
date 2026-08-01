@@ -3,7 +3,7 @@ import { Reveal } from "./Reveal";
 
 const STEPS = [
   { n: 1, title: "Book online", desc: "Answer 4 quick questions. Done in under a minute." },
-  { n: 2, title: "We confirm", desc: "You'll get a text with your cleaner's name and arrival time." },
+  { n: 2, title: "We confirm", desc: "You'll get a text confirming your booking details and arrival time." },
   { n: 3, title: "Cleaner arrives", desc: "Same friendly face where possible. Products included." },
   { n: 4, title: "Cleaning completed", desc: "A quiet, thorough clean using non-toxic eco products." },
   { n: 5, title: "Pay when happy", desc: "Only after you've checked. Cash or card on the day." },

@@ -17,11 +17,11 @@ export const FAQS = [
   { q: "Do you clean ovens?", a: "Yes, as part of every deep clean. Available as an add-on to a regular clean." },
   { q: "Do you clean inside fridges?", a: "Included in every deep clean. Just empty perishables beforehand." },
   { q: "Do you clean offices?", a: "Yes — request a custom quote for offices, estate agents and commercial spaces." },
-  { q: "Do you clean Airbnb properties?", a: "Yes — Airbnb turnarounds are one of our specialities. Fast, reliable, guest-ready." },
+  { q: "Do you clean holiday lets?", a: "Yes — changeover cleans for holiday lets are available on request. Get in touch with your dates and we will quote." },
   { q: "Do you clean estate agent properties?", a: "Yes — end-of-tenancy and pre-viewing cleans across Cheshire." },
   { q: "What areas do you cover?", a: "Chester, Ellesmere Port and the surrounding Cheshire area. Not sure? Ask." },
   { q: "Can I request the same cleaner?", a: "Yes — we try our hardest to give every regular the same trusted cleaner." },
-  { q: "What happens after I book?", a: "You'll get a confirmation text with your cleaner's name and arrival window. On the day, we message on arrival and leave once you're happy." },
+  { q: "What happens after I book?", a: "You'll get a confirmation text with your booking details and arrival window. On the day, we message on arrival and leave once you're happy." },
 ];
 
 export function FAQ({ limit }: { limit?: number }) {

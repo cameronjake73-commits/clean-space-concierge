@@ -10,7 +10,7 @@ export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       { title: "Services — Regular, Deep, End of Tenancy | Clean Space UK" },
-      { name: "description", content: "Regular cleans, deep cleans, end of tenancy, Airbnb turnarounds, offices and estate agent cleans across Cheshire." },
+      { name: "description", content: "Regular cleans, deep cleans, end of tenancy, holiday lets and builders cleans across Cheshire." },
       { property: "og:title", content: "Cleaning services in Cheshire — Clean Space UK" },
       { property: "og:description", content: "From weekly maintenance to full deep cleans. Eco products, pay after clean." },
       { property: "og:type", content: "website" },
@@ -48,11 +48,9 @@ const TABS = [
     includes: ["Kitchen", "Bathrooms", "Bedrooms", "Living areas", "Dusting", "Vacuuming", "Mopping", "Mirrors", "Bins", "Arrival notification", "Optional extras available", "Secure payment after completion"],
   },
   { id: "eot", label: "End of Tenancy", price: "Custom quote", intro: "Get your deposit back. Full property deep clean to letting-agent standard.", body: "Ideal for tenants moving out or landlords preparing for new tenants. Detailed checklist tailored to your inventory.", includes: ["Full property deep clean", "Oven & extractor", "Inside all cupboards", "Limescale removal", "Skirting & frames", "Carpet vacuum & spot treat", "Ready-for-inventory finish"] },
-  { id: "commercial", label: "Commercial", price: "Custom quote", intro: "Reliable commercial cleaning that lets your team focus on the work.", body: "Flexible schedules, out-of-hours available. Request a bespoke quote for your space.", includes: ["Reception & shared areas", "Kitchens & breakout", "Bathrooms & sanitisation", "Meeting rooms", "Bins & recycling", "Flexible schedule"] },
   { id: "office", label: "Office Cleaning", price: "Custom quote", intro: "Fresh, presentable workspaces without disrupting your day.", body: "Weekly, fortnightly or daily options. Professionally vetted cleaners, with insurance in place before we start.", includes: ["Desks & surfaces", "Kitchens & appliances", "Bathrooms", "Vacuuming & mopping", "Bin & recycling", "Communal areas"] },
   { id: "estate", label: "Estate Agents", price: "Custom quote", intro: "Property-ready cleans between viewings and completions.", body: "Fast turnaround, letting-agent standard. Perfect for pre-viewings and post-move.", includes: ["Pre-viewing polish", "Post-tenant deep clean", "Photograph-ready finish", "Fast turnaround", "Flexible scheduling"] },
   { id: "holiday", label: "Holiday Lets", price: "Custom quote", intro: "Guest-ready properties every changeover.", body: "Linens, restocking and inspection checklists so every guest arrives to a spotless home.", includes: ["Changeover clean", "Linen change", "Restocking essentials", "Damage report", "Photo confirmation"] },
-  { id: "airbnb", label: "Airbnb Turnarounds", price: "Custom quote", intro: "Reliable, quick, five-star finish. Every single stay.", body: "Same-day availability. Automatic re-supplies. Message the moment we're done.", includes: ["Full turnaround clean", "Linen & towel change", "Toiletry restock", "Welcome touches", "Photo report on completion"] },
   { id: "builders", label: "Builders Cleans", price: "Custom quote", intro: "Post-construction cleaning that gets homes move-in ready.", body: "Dust, debris, paint marks and residues — handled thoroughly.", includes: ["Full dust removal", "Paint & residue removal", "Window & frame clean", "Floor deep clean", "Fixture polish"] },
 ];
 
