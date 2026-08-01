@@ -131,8 +131,14 @@ export function Calculator() {
                 )}
                 {step === 1 && (
                   <FlowStep title="Tell us about your home" subtitle="We size the clean around the property.">
-                    <ChipGroup options={[1, 2, 3, 4]} value={beds} onChange={setBeds} label="Bedrooms" />
-                    <ChipGroup options={[1, 2]} value={baths} onChange={setBaths} label="Bathrooms" />
+                    <ChipGroup options={BEDROOM_OPTIONS} value={beds} onChange={setBeds} label="Bedrooms" />
+                    <ChipGroup
+                      options={BATHROOM_OPTIONS}
+                      value={baths}
+                      onChange={setBaths}
+                      label="Bathrooms"
+                      disabled={BATHROOM_OPTIONS.filter((b) => !isAvailable(service, beds, b))}
+                    />
                     <StepFooter onBack={() => setStep(0)} onNext={() => setStep(2)} />
                   </FlowStep>
                 )}
