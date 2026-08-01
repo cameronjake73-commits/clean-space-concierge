@@ -306,24 +306,43 @@ function FlowStep({ title, subtitle, children }: { title: string; subtitle: stri
   );
 }
 
-function ChipGroup({ options, value, onChange, label }: { options: number[]; value: number; onChange: (v: number) => void; label: string }) {
+function ChipGroup({
+  options,
+  value,
+  onChange,
+  label,
+  disabled = [],
+}: {
+  options: number[];
+  value: number;
+  onChange: (v: number) => void;
+  label: string;
+  disabled?: number[];
+}) {
   return (
     <div>
       <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
-      <div className="grid grid-cols-4 gap-2 sm:gap-3">
-        {options.map((o) => (
-          <button
-            key={o}
-            onClick={() => onChange(o)}
-            className={`aspect-square rounded-2xl border text-lg font-semibold transition duration-200 ${
-              value === o
-                ? "border-primary bg-primary text-primary-foreground shadow-lift"
-                : "border-border bg-white text-foreground hover:-translate-y-0.5 hover:border-primary/40"
-            }`}
-          >
-            {o}
-          </button>
-        ))}
+      <div className="grid grid-cols-5 gap-2 sm:gap-3">
+        {options.map((o) => {
+          const off = disabled.includes(o);
+          return (
+            <button
+              key={o}
+              onClick={() => !off && onChange(o)}
+              disabled={off}
+              title={off ? "Not available for this property size — get in touch for a quote" : undefined}
+              className={`aspect-square rounded-2xl border text-lg font-semibold transition duration-200 ${
+                off
+                  ? "cursor-not-allowed border-border/60 bg-secondary/60 text-muted-foreground/50"
+                  : value === o
+                    ? "border-primary bg-primary text-primary-foreground shadow-lift"
+                    : "border-border bg-white text-foreground hover:-translate-y-0.5 hover:border-primary/40"
+              }`}
+            >
+              {o}
+            </button>
+          );
+        })}
       </div>
     </div>
   );
