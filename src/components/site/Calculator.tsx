@@ -1,36 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
 import { Reveal } from "./Reveal";
-
-type Service = "regular" | "oneoff" | "deep";
-
-const PRICES: Record<Service, Record<string, number>> = {
-  regular: {
-    "1-1": 70, "1-2": 85, "2-1": 90, "2-2": 105,
-    "3-1": 115, "3-2": 130, "4-1": 140, "4-2": 155,
-  },
-  oneoff: {
-    "1-1": 95, "1-2": 110, "2-1": 120, "2-2": 140,
-    "3-1": 155, "3-2": 175, "4-1": 190, "4-2": 215,
-  },
-  deep: {
-    "1-1": 140, "1-2": 160, "2-1": 170, "2-2": 190,
-    "3-1": 210, "3-2": 240, "4-1": 260, "4-2": 295,
-  },
-};
-
-const SERVICE_LABEL: Record<Service, string> = {
-  regular: "Regular clean",
-  oneoff: "One-off clean",
-  deep: "Deep clean",
-};
-
-type Frequency = "weekly" | "fortnightly" | "monthly";
-
-const FREQUENCY: { id: Frequency; label: string; note: string; multiplier: number }[] = [
-  { id: "weekly", label: "Weekly", note: "Least build-up between visits — best value per clean", multiplier: 0.95 },
-  { id: "fortnightly", label: "Fortnightly", note: "Most popular — the balance most homes settle on", multiplier: 1 },
-  { id: "monthly", label: "Monthly", note: "More time between visits means more work, so slightly more", multiplier: 1.1 },
-];
+import {
+  BEDROOM_OPTIONS,
+  BATHROOM_OPTIONS,
+  FREQUENCIES,
+  SERVICE_LABEL,
+  bathOptionsFor,
+  getPrice,
+  isAvailable,
+  type Frequency,
+  type Service,
+} from "@/lib/pricing";
 
 const EXTRAS: { id: string; label: string; price: number }[] = [
   { id: "oven", label: "Inside oven", price: 35 },
