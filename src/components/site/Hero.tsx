@@ -229,30 +229,38 @@ function Selector({
   options,
   value,
   onChange,
+  disabled = [],
 }: {
   label: string;
   options: number[];
   value: number;
   onChange: (v: number) => void;
+  disabled?: number[];
 }) {
   return (
     <div>
       <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
-      <div className="grid grid-cols-4 gap-1.5">
-        {options.map((o) => (
-          <button
-            key={o}
-            onClick={() => onChange(o)}
-            className={`rounded-xl border py-2 text-sm font-semibold transition ${
-              value === o
-                ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                : "border-border bg-white text-foreground hover:border-primary/40"
-            }`}
-          >
-            {o}
-          </button>
-        ))}
-        {Array.from({ length: 4 - options.length }).map((_, i) => (
+      <div className="grid grid-cols-5 gap-1.5">
+        {options.map((o) => {
+          const off = disabled.includes(o);
+          return (
+            <button
+              key={o}
+              onClick={() => !off && onChange(o)}
+              disabled={off}
+              className={`rounded-xl border py-2 text-sm font-semibold transition ${
+                off
+                  ? "cursor-not-allowed border-border/60 bg-secondary/60 text-muted-foreground/50"
+                  : value === o
+                    ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                    : "border-border bg-white text-foreground hover:border-primary/40"
+              }`}
+            >
+              {o}
+            </button>
+          );
+        })}
+        {Array.from({ length: Math.max(0, 5 - options.length) }).map((_, i) => (
           <span key={i} />
         ))}
       </div>
