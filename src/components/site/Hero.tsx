@@ -189,8 +189,14 @@ export function Hero() {
 
                   {/* Selectors */}
                   <div className="mt-4 space-y-3">
-                    <Selector label="Bedrooms" options={[1, 2, 3, 4]} value={beds} onChange={(v) => setBeds(v as 1 | 2 | 3 | 4)} />
-                    <Selector label="Bathrooms" options={[1, 2]} value={baths} onChange={(v) => setBaths(v as 1 | 2)} />
+                    <Selector label="Bedrooms" options={BEDROOM_OPTIONS} value={beds} onChange={setBeds} />
+                    <Selector
+                      label="Bathrooms"
+                      options={BATHROOM_OPTIONS}
+                      value={baths}
+                      onChange={setBaths}
+                      disabled={BATHROOM_OPTIONS.filter((b) => !isAvailable(service, beds, b))}
+                    />
                   </div>
 
                   <a href="#book" className="btn-primary mt-5 w-full">
