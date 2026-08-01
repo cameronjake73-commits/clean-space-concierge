@@ -35,12 +35,18 @@ export function Calculator() {
   const extrasAllowed = service !== "deep";
   const activeExtras = extrasAllowed ? extras : [];
 
-  const base = useMemo(() => {
-    const raw = PRICES[service][`${beds}-${baths}`];
-    if (service !== "regular") return raw;
-    const m = FREQUENCY.find((f) => f.id === frequency)!.multiplier;
-    return Math.round(raw * m);
-  }, [beds, baths, service, frequency]);
+  // Keep bathrooms valid for the chosen bedroom count / service
+  useEffect(() => {
+    if (!isAvailable(service, beds, baths)) {
+      const opts = bathOptionsFor(service, beds);
+      if (opts.length) setBaths(opts[opts.length - 1]!);
+    }
+  }, [service, beds, baths]);
+
+  const base = useMemo(
+    () => getPrice(service, beds, baths, frequency) ?? 0,
+    [beds, baths, service, frequency]
+  );
 
   const extrasTotal = useMemo(
     () => activeExtras.reduce((sum, id) => sum + (EXTRAS.find((e) => e.id === id)?.price ?? 0), 0),
