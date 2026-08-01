@@ -153,8 +153,8 @@ export function Calculator() {
                   >
                     {service === "regular" ? (
                       <div className="grid gap-2">
-                        {FREQUENCY.map((f) => {
-                          const raw = PRICES.regular[`${beds}-${baths}`];
+                        {FREQUENCIES.map((f) => {
+                          const p = getPrice("regular", beds, baths, f.id);
                           return (
                             <button
                               key={f.id}
@@ -170,7 +170,7 @@ export function Calculator() {
                                   {f.label}
                                 </span>
                                 <span className="shrink-0 text-sm font-semibold text-foreground">
-                                  £{Math.round(raw * f.multiplier)}
+                                  {p !== null ? `£${p}` : "—"}
                                 </span>
                               </div>
                               <p className="mt-1 text-xs text-muted-foreground">{f.note}</p>
