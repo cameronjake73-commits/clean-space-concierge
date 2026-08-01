@@ -41,6 +41,7 @@ export function Footer() {
 
           <FooterCol title="Company" items={[
             { label: "About", to: "/about" },
+            { label: "Join our team", to: "/careers" },
             { label: "FAQ", to: "/faq" },
             { label: "Contact", to: "/contact" },
             { label: "Terms", to: "/terms" },
