@@ -9,6 +9,7 @@ import {
   isAvailable,
   type Service as ServiceType,
 } from "@/lib/pricing";
+import { calendlyUrl } from "@/lib/site-config";
 
 export function Hero() {
   const [beds, setBeds] = useState<number>(2);
@@ -199,7 +200,12 @@ export function Hero() {
                     />
                   </div>
 
-                  <a href="#book" className="btn-primary mt-5 w-full">
+                  <a
+                    href={calendlyUrl(`${SERVICE_LABEL[service]} · ${beds}-bed · ${baths}-bath · £${price}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary mt-5 w-full"
+                  >
                     Book this clean
                     <ArrowRight />
                   </a>
