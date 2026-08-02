@@ -11,6 +11,7 @@ import {
   type Frequency,
   type Service,
 } from "@/lib/pricing";
+import { calendlyUrl } from "@/lib/site-config";
 
 const EXTRAS: { id: string; label: string; price: number }[] = [
   { id: "oven", label: "Inside oven", price: 35 },
@@ -257,9 +258,19 @@ export function Calculator() {
                 <Line label="Total after clean" value={`£${price}`} bold />
               </div>
 
-              <a href="#book" className="btn-primary mt-6 w-full">
+              <a
+                href={calendlyUrl(
+                  `${SERVICE_LABEL[service]} · ${beds}-bed · ${baths}-bath${service === "regular" ? ` · ${frequency}` : ""} · £${price}`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary mt-6 w-full"
+              >
                 Book this clean →
               </a>
+              <p className="mt-2 text-center text-[11px] text-muted-foreground">
+                Next: pick your date and time — takes 30 seconds.
+              </p>
 
               <ul className="mt-5 grid grid-cols-2 gap-2 text-[11px] text-muted-foreground">
                 {["No hidden charges", "Eco products", "No deposit", "Pay after clean"].map((t) => (
