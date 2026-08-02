@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/logo.png";
+import { Logo } from "./Logo";
+import { PhoneLink } from "./PhoneLink";
+import { PHONE_DISPLAY } from "@/lib/site-config";
 
 export function Footer() {
   return (
@@ -7,9 +9,15 @@ export function Footer() {
       <div className="container-page py-16">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <img src={logo} alt="Clean Space UK" className="h-10 w-auto" width={160} height={40} />
+            <Logo size="lg" />
             <p className="mt-4 max-w-sm text-sm text-muted-foreground">
               Premium domestic cleaning across Cheshire, Chester and Ellesmere Port. Transparent pricing, eco-friendly products, pay only after you're happy.
+            </p>
+            <p className="mt-4 text-sm">
+              <PhoneLink className="font-semibold text-primary transition hover:opacity-80">
+                {PHONE_DISPLAY}
+              </PhoneLink>{" "}
+              <span className="text-muted-foreground">· WhatsApp us</span>
             </p>
             <div className="mt-6 flex gap-2">
               {["Instagram", "Facebook", "TikTok"].map((s) => (

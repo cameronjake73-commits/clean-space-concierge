@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import logo from "@/assets/logo.png";
+import { Logo } from "./Logo";
 
 const links = [
   { to: "/services", label: "Services" },
@@ -40,7 +40,7 @@ export function Nav() {
             }`}
           >
             <Link to="/" className="flex items-center gap-2 pl-1" onClick={() => setOpen(false)}>
-              <img src={logo} alt="Clean Space UK" className="h-8 w-auto sm:h-9" width={144} height={36} />
+              <Logo size="md" priority />
             </Link>
             <nav className="hidden items-center gap-1 md:flex">
               {links.map((l) => (

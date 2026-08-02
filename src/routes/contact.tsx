@@ -6,6 +6,8 @@ import { BookingSection } from "@/components/site/BookingSection";
 import { Reveal } from "@/components/site/Reveal";
 import { StickyCTA } from "@/components/site/StickyCTA";
 import { FloatingHelp } from "@/components/site/FloatingHelp";
+import { PhoneLink } from "@/components/site/PhoneLink";
+import { PHONE_DISPLAY } from "@/lib/site-config";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -37,13 +39,15 @@ function Contact() {
 
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {[
-              { label: "Phone", value: "01244 000 000", href: "tel:01244000000" },
+              { label: "WhatsApp", value: PHONE_DISPLAY, whatsapp: true },
               { label: "Email", value: "hello@cleanspace.uk", href: "mailto:hello@cleanspace.uk" },
               { label: "Hours", value: "Mon–Sat · 8am–7pm" },
             ].map((c) => (
               <div key={c.label} className="surface-card p-6">
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{c.label}</p>
-                {c.href ? (
+                {"whatsapp" in c && c.whatsapp ? (
+                  <PhoneLink className="mt-2 block text-xl font-semibold text-primary">{c.value}</PhoneLink>
+                ) : "href" in c && c.href ? (
                   <a href={c.href} className="mt-2 block text-xl font-semibold text-primary">{c.value}</a>
                 ) : (
                   <p className="mt-2 text-xl font-semibold text-foreground">{c.value}</p>
