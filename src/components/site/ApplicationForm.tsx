@@ -1,9 +1,49 @@
 import { useState } from "react";
 import { Reveal } from "./Reveal";
+import { applicationSchema, fieldErrors } from "@/lib/forms";
+import { sendApplication } from "@/lib/forms.functions";
+
+const EMPTY = {
+  name: "",
+  email: "",
+  phone: "",
+  area: "",
+  experience: "",
+  availability: "",
+  drivingLicence: "",
+  ownVehicle: "",
+  notes: "",
+};
 
 export function ApplicationForm() {
   const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name: "", area: "", experience: "", availability: "", phone: "" });
+  const [busy, setBusy] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [form, setForm] = useState(EMPTY);
+
+  const set = (k: keyof typeof EMPTY) => (v: string) => {
+    setForm((f) => ({ ...f, [k]: v }));
+    setErrors((e) => (e[k] ? { ...e, [k]: "" } : e));
+  };
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const parsed = applicationSchema.safeParse(form);
+    if (!parsed.success) {
+      setErrors(fieldErrors(parsed.error));
+      return;
+    }
+    setBusy(true);
+    setErrors({});
+    try {
+      await sendApplication({ data: parsed.data });
+      setSent(true);
+    } catch {
+      setErrors({ form: "Sorry — we couldn't send that just now. Please try again or message us on WhatsApp." });
+    } finally {
+      setBusy(false);
+    }
+  }
 
   return (
     <section id="apply" className="relative py-20 sm:py-28">
@@ -38,10 +78,8 @@ export function ApplicationForm() {
 
           <Reveal delay={120}>
             <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSent(true);
-              }}
+              onSubmit={onSubmit}
+              noValidate
               className="rounded-3xl border border-border bg-white p-6 shadow-lift sm:p-8"
             >
               {sent ? (
@@ -51,42 +89,55 @@ export function ApplicationForm() {
                   </div>
                   <h3 className="mt-4 text-2xl tracking-tight">Application received</h3>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Thanks {form.name || "for applying"} — we'll text {form.phone || "you"} to arrange a
-                    quick phone chat.
+                    Thank you for applying to Clean Space. We'll review your application and contact you
+                    if you're shortlisted.
                   </p>
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <Field label="Your name" placeholder="Alex Morgan" value={form.name} onChange={(v) => setForm((f) => ({ ...f, name: v }))} required maxLength={100} />
+                  <Field label="Full name" placeholder="Alex Morgan" value={form.name} onChange={set("name")} error={errors.name} maxLength={100} />
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <Field label="Area" placeholder="e.g. Chester" value={form.area} onChange={(v) => setForm((f) => ({ ...f, area: v }))} required maxLength={100} />
-                    <Field label="Phone number" placeholder="07…" value={form.phone} onChange={(v) => setForm((f) => ({ ...f, phone: v }))} required type="tel" maxLength={20} />
+                    <Field label="Email" placeholder="you@email.com" type="email" value={form.email} onChange={set("email")} error={errors.email} maxLength={255} />
+                    <Field label="Phone number" placeholder="07…" type="tel" value={form.phone} onChange={set("phone")} error={errors.phone} maxLength={20} />
                   </div>
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">Cleaning experience</label>
-                    <textarea
-                      rows={3}
-                      required
-                      maxLength={600}
-                      value={form.experience}
-                      onChange={(e) => setForm((f) => ({ ...f, experience: e.target.value }))}
-                      placeholder="Where you've cleaned before, how long, domestic or commercial…"
-                      className="w-full resize-none rounded-2xl border border-border bg-white p-3 text-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10"
-                    />
+                  <Field label="Location / area" placeholder="e.g. Chester" value={form.area} onChange={set("area")} error={errors.area} maxLength={100} />
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Select label="Driving licence" value={form.drivingLicence} onChange={set("drivingLicence")} />
+                    <Select label="Own vehicle" value={form.ownVehicle} onChange={set("ownVehicle")} />
                   </div>
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">Availability</label>
-                    <textarea
-                      rows={2}
-                      required
-                      maxLength={400}
-                      value={form.availability}
-                      onChange={(e) => setForm((f) => ({ ...f, availability: e.target.value }))}
-                      placeholder="e.g. weekday mornings, 3 days a week"
-                      className="w-full resize-none rounded-2xl border border-border bg-white p-3 text-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10"
-                    />
-                  </div>
-                  <button type="submit" className="btn-primary w-full">Send application →</button>
+                  <TextArea
+                    label="Cleaning experience"
+                    rows={3}
+                    maxLength={1000}
+                    value={form.experience}
+                    onChange={set("experience")}
+                    error={errors.experience}
+                    placeholder="Where you've cleaned before, how long, domestic or commercial…"
+                  />
+                  <TextArea
+                    label="Availability"
+                    rows={2}
+                    maxLength={500}
+                    value={form.availability}
+                    onChange={set("availability")}
+                    error={errors.availability}
+                    placeholder="e.g. weekday mornings, 3 days a week"
+                  />
+                  <TextArea
+                    label="Anything else (optional)"
+                    rows={2}
+                    maxLength={1000}
+                    value={form.notes}
+                    onChange={set("notes")}
+                    error={errors.notes}
+                    placeholder="References, certificates, anything you'd like us to know"
+                  />
+                  {errors.form && (
+                    <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-600">{errors.form}</p>
+                  )}
+                  <button type="submit" disabled={busy} className="btn-primary w-full disabled:opacity-70">
+                    {busy ? "Sending…" : "Send application →"}
+                  </button>
                   <p className="text-center text-[11px] text-muted-foreground">
                     We'll only use your details to contact you about cleaning work.
                   </p>
@@ -101,22 +152,66 @@ export function ApplicationForm() {
 }
 
 function Field({
-  label, value, onChange, placeholder, required, type = "text", maxLength,
+  label, value, onChange, placeholder, type = "text", error, maxLength,
 }: {
-  label: string; value: string; onChange: (v: string) => void; placeholder?: string; required?: boolean; type?: string; maxLength?: number;
+  label: string; value: string; onChange: (v: string) => void; placeholder?: string; type?: string; error?: string; maxLength?: number;
 }) {
   return (
     <div>
       <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</label>
       <input
         type={type}
-        required={required}
         maxLength={maxLength}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-full border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10"
+        aria-invalid={!!error}
+        className={`w-full rounded-full border bg-white px-4 py-3 text-sm outline-none transition focus:ring-4 ${
+          error ? "border-red-400 focus:border-red-400 focus:ring-red-100" : "border-border focus:border-primary focus:ring-primary/10"
+        }`}
       />
+      {error && <p className="mt-1.5 pl-4 text-xs text-red-600">{error}</p>}
+    </div>
+  );
+}
+
+function TextArea({
+  label, value, onChange, placeholder, rows, error, maxLength,
+}: {
+  label: string; value: string; onChange: (v: string) => void; placeholder?: string; rows: number; error?: string; maxLength?: number;
+}) {
+  return (
+    <div>
+      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</label>
+      <textarea
+        rows={rows}
+        maxLength={maxLength}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        aria-invalid={!!error}
+        className={`w-full resize-none rounded-2xl border bg-white p-3 text-sm outline-none transition focus:ring-4 ${
+          error ? "border-red-400 focus:border-red-400 focus:ring-red-100" : "border-border focus:border-primary focus:ring-primary/10"
+        }`}
+      />
+      {error && <p className="mt-1.5 pl-1 text-xs text-red-600">{error}</p>}
+    </div>
+  );
+}
+
+function Select({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  return (
+    <div>
+      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</label>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full appearance-none rounded-full border border-border bg-white px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/10"
+      >
+        <option value="">Prefer not to say</option>
+        <option>Yes</option>
+        <option>No</option>
+      </select>
     </div>
   );
 }
