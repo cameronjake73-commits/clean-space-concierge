@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { PhoneLink } from "./PhoneLink";
 
 const CANNED = [
   {
@@ -92,6 +93,9 @@ export function FloatingHelp() {
             <a href="#book" className="btn-primary mt-3 w-full py-2.5 text-sm">
               Book my clean →
             </a>
+            <PhoneLink className="mt-2 block text-center text-xs font-semibold text-primary">
+              Or message us on WhatsApp
+            </PhoneLink>
           </div>
         </div>
       )}
