@@ -22,18 +22,14 @@ export function Footer() {
             </p>
             <div className="mt-6 flex gap-2">
               <a
-                href="https://instagram.com/cleanspaceuk"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#"
                 aria-label="Instagram"
                 className="grid h-10 w-10 place-items-center rounded-full border border-border bg-white text-foreground/70 transition hover:border-primary hover:text-primary"
               >
                 <Instagram className="h-5 w-5" />
               </a>
               <a
-                href="https://facebook.com/cleanspaceuk"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#"
                 aria-label="Facebook"
                 className="grid h-10 w-10 place-items-center rounded-full border border-border bg-white text-foreground/70 transition hover:border-primary hover:text-primary"
               >
