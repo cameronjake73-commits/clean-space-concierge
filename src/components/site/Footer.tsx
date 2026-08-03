@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Instagram, Facebook } from "lucide-react";
 import { Logo } from "./Logo";
 import { PhoneLink } from "./PhoneLink";
 import { PHONE_DISPLAY } from "@/lib/site-config";
