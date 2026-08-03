@@ -12,4 +12,10 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Pin the Nitro output to Netlify's function format. Without this, builds that
+  // don't run inside Netlify's own CI (e.g. an out-of-band deploy) silently fall
+  // back to a Cloudflare Worker bundle, which Netlify can't run as a Function.
+  nitro: {
+    preset: "netlify",
+  },
 });
