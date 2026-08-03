@@ -21,16 +21,24 @@ export function Footer() {
               <span className="text-muted-foreground">· WhatsApp us</span>
             </p>
             <div className="mt-6 flex gap-2">
-              {["Instagram", "Facebook", "TikTok"].map((s) => (
-                <a
-                  key={s}
-                  href="#"
-                  aria-label={s}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-border bg-white text-foreground/70 transition hover:border-primary hover:text-primary"
-                >
-                  <span className="text-xs font-semibold">{s[0]}</span>
-                </a>
-              ))}
+              <a
+                href="https://instagram.com/cleanspaceuk"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="grid h-10 w-10 place-items-center rounded-full border border-border bg-white text-foreground/70 transition hover:border-primary hover:text-primary"
+              >
+                <Instagram className="h-5 w-5" />
+              </a>
+              <a
+                href="https://facebook.com/cleanspaceuk"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="grid h-10 w-10 place-items-center rounded-full border border-border bg-white text-foreground/70 transition hover:border-primary hover:text-primary"
+              >
+                <Facebook className="h-5 w-5" />
+              </a>
             </div>
           </div>
 
