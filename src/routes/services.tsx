@@ -48,7 +48,7 @@ const TABS = [
     includes: ["Kitchen", "Bathrooms", "Bedrooms", "Living areas", "Dusting", "Vacuuming", "Mopping", "Mirrors", "Bins", "Arrival notification", "Optional extras available", "Secure payment after completion"],
   },
   { id: "eot", label: "End of Tenancy", price: "Custom quote", intro: "Get your deposit back. Full property deep clean to letting-agent standard.", body: "Ideal for tenants moving out or landlords preparing for new tenants. Detailed checklist tailored to your inventory.", includes: ["Full property deep clean", "Oven & extractor", "Inside all cupboards", "Limescale removal", "Skirting & frames", "Carpet vacuum & spot treat", "Ready-for-inventory finish"] },
-  { id: "office", label: "Office Cleaning", price: "Custom quote", intro: "Fresh, presentable workspaces without disrupting your day.", body: "Weekly, fortnightly or daily options. Professionally vetted cleaners, with insurance in place before we start.", includes: ["Desks & surfaces", "Kitchens & appliances", "Bathrooms", "Vacuuming & mopping", "Bin & recycling", "Communal areas"] },
+  { id: "office", label: "Office Cleaning", price: "Custom quote", intro: "Fresh, presentable workspaces without disrupting your day.", body: "Weekly, fortnightly or daily options, worked around your opening hours.", includes: ["Desks & surfaces", "Kitchens & appliances", "Bathrooms", "Vacuuming & mopping", "Bin & recycling", "Communal areas"] },
   { id: "estate", label: "Estate Agents", price: "Custom quote", intro: "Property-ready cleans between viewings and completions.", body: "Fast turnaround, letting-agent standard. Perfect for pre-viewings and post-move.", includes: ["Pre-viewing polish", "Post-tenant deep clean", "Photograph-ready finish", "Fast turnaround", "Flexible scheduling"] },
   { id: "holiday", label: "Holiday Lets", price: "Custom quote", intro: "Guest-ready properties every changeover.", body: "Linens, restocking and inspection checklists so every guest arrives to a spotless home.", includes: ["Changeover clean", "Linen change", "Restocking essentials", "Damage report", "Photo confirmation"] },
   { id: "builders", label: "Builders Cleans", price: "Custom quote", intro: "Post-construction cleaning that gets homes move-in ready.", body: "Dust, debris, paint marks and residues — handled thoroughly.", includes: ["Full dust removal", "Paint & residue removal", "Window & frame clean", "Floor deep clean", "Fixture polish"] },
@@ -101,7 +101,7 @@ function Services() {
               </div>
               <p className="mt-4 text-lg text-foreground/85">{tab.intro}</p>
               <p className="mt-3 text-muted-foreground">{tab.body}</p>
-              <a href="/#book" className="btn-primary mt-6">
+              <a href="https://calendly.com/cleanspaceuk/book" target="_blank" rel="noopener noreferrer" className="btn-primary mt-6">
                 {tab.price === "Custom quote" ? "Request a custom quote" : "Book this clean"} →
               </a>
             </div>

@@ -68,7 +68,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col-reverse items-start justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-center">
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Clean Space UK. Registered in England &amp; Wales.
+            © {new Date().getFullYear()} Clean Space UK · Chester, Cheshire &amp; Ellesmere Port
           </p>
           <p className="text-xs text-muted-foreground">
             Handmade in Cheshire · No deposits · Pay after clean
