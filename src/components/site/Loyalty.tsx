@@ -22,7 +22,7 @@ export function Loyalty() {
                   No codes. No catches. Just a thank you for trusting us.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <a href="#book" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-primary transition hover:-translate-y-0.5 hover:shadow-lift">
+                  <a href="https://calendly.com/cleanspaceuk/book" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-primary transition hover:-translate-y-0.5 hover:shadow-lift">
                     Start clean #1 →
                   </a>
                   <a href="#calculator" className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">

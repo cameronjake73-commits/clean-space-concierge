@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Reveal } from "./Reveal";
 
 const AREAS = [
-  { name: "Chester", top: "40%", left: "35%", note: "Now accepting bookings" },
-  { name: "Ellesmere Port", top: "22%", left: "30%", note: "Same-week availability" },
+  { name: "Chester", top: "40%", left: "35%", note: "Now taking bookings" },
+  { name: "Ellesmere Port", top: "22%", left: "30%", note: "Now taking bookings" },
   { name: "Cheshire", top: "58%", left: "58%", note: "Weekly, fortnightly & monthly" },
 ];
 
@@ -93,7 +93,7 @@ export function AreaMap() {
                     <p className="font-display text-lg tracking-tight">{a.name}</p>
                     <p className="text-xs text-muted-foreground">{a.note}</p>
                   </div>
-                  <a href="#book" className="rounded-full bg-primary-soft px-3 py-1.5 text-xs font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground">
+                  <a href="https://calendly.com/cleanspaceuk/book" target="_blank" rel="noopener noreferrer" className="rounded-full bg-primary-soft px-3 py-1.5 text-xs font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground">
                     Book →
                   </a>
                 </button>

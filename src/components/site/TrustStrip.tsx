@@ -1,7 +1,6 @@
 const items = [
   "Eco-friendly products",
-  "Insurance in place before your first clean",
-  "Professionally vetted cleaners",
+  "Pay only after your clean",
   "Secure payment after completion",
   "No hidden charges",
   "Same trusted cleaner whenever possible",

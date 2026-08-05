@@ -135,7 +135,7 @@ function Card({
         ))}
       </ul>
 
-      <a href="#book" className={`mt-7 inline-flex ${featured ? "btn-primary" : "btn-ghost"}`}>
+      <a href="https://calendly.com/cleanspaceuk/book" target="_blank" rel="noopener noreferrer" className={`mt-7 inline-flex ${featured ? "btn-primary" : "btn-ghost"}`}>
         Book {title.toLowerCase()} →
       </a>
     </div>

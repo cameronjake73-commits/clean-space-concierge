@@ -12,7 +12,7 @@ const CANNED = [
   },
   {
     q: "When are you available?",
-    a: "Next slot is Wednesday at 10:00am. We have 3 openings left this week across Cheshire.",
+    a: "We're now taking bookings across Chester, Cheshire and Ellesmere Port. Pick a date that suits you in our online calendar.",
   },
   {
     q: "What areas do you cover?",
@@ -90,7 +90,7 @@ export function FloatingHelp() {
                 </button>
               ))}
             </div>
-            <a href="#book" className="btn-primary mt-3 w-full py-2.5 text-sm">
+            <a href="https://calendly.com/cleanspaceuk/book" target="_blank" rel="noopener noreferrer" className="btn-primary mt-3 w-full py-2.5 text-sm">
               Book my clean →
             </a>
             <PhoneLink className="mt-2 block text-center text-xs font-semibold text-primary">

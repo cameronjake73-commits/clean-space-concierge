@@ -14,7 +14,7 @@ import { AreaMap } from "@/components/site/AreaMap";
 import { TrustBadges } from "@/components/site/TrustBadges";
 
 import { FAQ } from "@/components/site/FAQ";
-import { BookingSection } from "@/components/site/BookingSection";
+import { BookingCTA } from "@/components/site/BookingCTA";
 import { FloatingHelp } from "@/components/site/FloatingHelp";
 import { StickyCTA } from "@/components/site/StickyCTA";
 import { ExitIntent } from "@/components/site/ExitIntent";
@@ -51,7 +51,7 @@ function Home() {
         <TrustBadges />
 
         <FAQ limit={8} />
-        <BookingSection />
+        <BookingCTA />
       </main>
       <Footer />
       <FloatingHelp />

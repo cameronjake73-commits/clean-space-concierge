@@ -64,7 +64,7 @@ export function Hero() {
             <Reveal>
               <span className="eyebrow">
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 pulse-dot" />
-                Now booking · Cheshire · Chester · Ellesmere Port
+                Now taking bookings in Chester, Cheshire and Ellesmere Port
               </span>
             </Reveal>
             <Reveal delay={80}>
@@ -76,14 +76,14 @@ export function Hero() {
             </Reveal>
             <Reveal delay={160}>
               <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
-                Get your weekends back. Vetted local cleaners across Cheshire, transparent pricing,
+                Get your weekends back. Friendly local cleaners across Cheshire, transparent pricing,
                 eco-friendly products — and you only pay once you're happy.
               </p>
             </Reveal>
 
             <Reveal delay={240}>
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a href="#book" className="btn-primary">
+                <a href="https://calendly.com/cleanspaceuk/book" target="_blank" rel="noopener noreferrer" className="btn-primary">
                   Book my clean
                   <ArrowRight />
                 </a>
@@ -95,10 +95,10 @@ export function Hero() {
             <Reveal delay={320}>
               <ul className="mt-8 grid max-w-lg grid-cols-2 gap-x-6 gap-y-3 text-sm text-foreground/80 sm:grid-cols-4">
                 {[
-                  ["Vetted", "Every cleaner checked"],
-                  ["No deposit", "0% upfront"],
                   ["Eco", "Non-toxic products"],
+                  ["No deposit", "0% upfront"],
                   ["Pay after", "When you're happy"],
+                  ["Guarantee", "We'll redo it free"],
                 ].map(([a, b]) => (
 
                   <li key={a} className="flex flex-col">

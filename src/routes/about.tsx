@@ -56,7 +56,7 @@ function About() {
                 </div>
               </Reveal>
               <Reveal delay={220}>
-                <a href="/#book" className="btn-primary mt-8">Book your first clean →</a>
+                <a href="https://calendly.com/cleanspaceuk/book" target="_blank" rel="noopener noreferrer" className="btn-primary mt-8">Book your first clean →</a>
               </Reveal>
             </div>
             <Reveal delay={120}>
