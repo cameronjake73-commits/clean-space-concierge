@@ -1,13 +1,14 @@
 import { Reveal } from "./Reveal";
 
 const BADGES = [
-  { title: "Insurance in place", note: "Cover arranged before your first clean", icon: ShieldIcon },
-  { title: "Professionally vetted cleaners", note: "ID checked, referenced and trained", icon: BadgeIcon },
-  { title: "Secure online booking", note: "No card details taken up front", icon: LockIcon },
-  { title: "100% satisfaction guarantee", note: "Not right? We come back and fix it", icon: StarIcon },
+  { title: "No deposit, ever", note: "Nothing to pay when you book", icon: LockIcon },
+  { title: "Pay after your clean", note: "Only once the job is done and you're happy", icon: ShieldIcon },
+  { title: "Eco-friendly products", note: "Non-toxic, safe around kids and pets", icon: LeafIcon },
+  { title: "100% satisfaction guarantee", note: "Not right? We come back and fix it free", icon: StarIcon },
   { title: "Reliable & friendly service", note: "On time, with a message on arrival", icon: ClockIcon },
   { title: "Same trusted cleaner", note: "Whenever possible, every visit", icon: HeartIcon },
 ];
+
 
 export function TrustBadges() {
   return (
