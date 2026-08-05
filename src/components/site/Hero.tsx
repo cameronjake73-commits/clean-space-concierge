@@ -123,8 +123,8 @@ export function Hero() {
                       <span className="h-2 w-2 rounded-full bg-emerald-500 pulse-dot" />
                     </span>
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Next slot</p>
-                      <p className="text-sm font-semibold text-foreground">Wed · 10:00am</p>
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Bookings</p>
+                      <p className="text-sm font-semibold text-foreground">Open now</p>
                     </div>
                   </div>
                 </ChipCard>
@@ -138,12 +138,13 @@ export function Hero() {
                       <BoltIcon />
                     </span>
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Only</p>
-                      <p className="text-sm font-semibold text-foreground">3 slots left this week</p>
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Areas</p>
+                      <p className="text-sm font-semibold text-foreground">Chester · Cheshire · EP</p>
                     </div>
                   </div>
                 </ChipCard>
               </div>
+
 
               {/* Estimate card */}
               <div
