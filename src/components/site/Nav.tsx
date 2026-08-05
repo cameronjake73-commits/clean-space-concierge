@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Logo } from "./Logo";
+import { CALENDLY_URL } from "@/lib/site-config";
 
 const links = [
   { to: "/services", label: "Services" },
@@ -55,9 +56,9 @@ export function Nav() {
               ))}
             </nav>
             <div className="flex items-center gap-2">
-              <Link to="/" hash="book" className="btn-primary hidden text-sm sm:inline-flex">
+              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="btn-primary hidden text-sm sm:inline-flex">
                 Book my clean
-              </Link>
+              </a>
               <button
                 aria-label="Menu"
                 onClick={() => setOpen((v) => !v)}
@@ -96,9 +97,9 @@ export function Nav() {
             ))}
           </nav>
           <div className="flex flex-col gap-3">
-            <Link to="/" hash="book" onClick={() => setOpen(false)} className="btn-primary w-full py-4 text-base">
+            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="btn-primary w-full py-4 text-base">
               Book my clean
-            </Link>
+            </a>
             <p className="text-center text-xs text-muted-foreground">Cheshire · Chester · Ellesmere Port</p>
           </div>
         </div>

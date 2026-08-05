@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { AreaMap } from "@/components/site/AreaMap";
-import { BookingSection } from "@/components/site/BookingSection";
+import { BookingCTA } from "@/components/site/BookingCTA";
 import { Reveal } from "@/components/site/Reveal";
 import { StickyCTA } from "@/components/site/StickyCTA";
 import { FloatingHelp } from "@/components/site/FloatingHelp";
@@ -58,7 +58,7 @@ function Contact() {
         </section>
 
         <AreaMap />
-        <BookingSection />
+        <BookingCTA />
       </main>
       <Footer />
       <FloatingHelp />
