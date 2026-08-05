@@ -54,7 +54,7 @@ const svg = {
 };
 
 function ShieldIcon() { return <svg {...svg}><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z" /><path d="m9 12 2 2 4-4" /></svg>; }
-function BadgeIcon() { return <svg {...svg}><circle cx="12" cy="9" r="5" /><path d="m8.5 13.5-1 7L12 18l4.5 2.5-1-7" /></svg>; }
+function LeafIcon() { return <svg {...svg}><path d="M4 20c0-8 6-13 16-13 0 9-5 14-12 14H4z" /><path d="M4 20c3-5 7-8 11-9.5" /></svg>; }
 function LockIcon() { return <svg {...svg}><rect x="4" y="10" width="16" height="10" rx="2.5" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>; }
 function StarIcon() { return <svg {...svg}><path d="m12 4 2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8L12 4z" /></svg>; }
 function ClockIcon() { return <svg {...svg}><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>; }
