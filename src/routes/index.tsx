@@ -7,7 +7,7 @@ import { Calculator } from "@/components/site/Calculator";
 import { BeforeAfter } from "@/components/site/BeforeAfter";
 import { Comparison } from "@/components/site/Comparison";
 import { Checklist } from "@/components/site/Checklist";
-import { Loyalty } from "@/components/site/Loyalty";
+import { Referral } from "@/components/site/Referral";
 import { EcoSection } from "@/components/site/EcoSection";
 import { Timeline } from "@/components/site/Timeline";
 import { AreaMap } from "@/components/site/AreaMap";
@@ -44,7 +44,7 @@ function Home() {
         <BeforeAfter />
         <Comparison />
         <Checklist />
-        <Loyalty />
+        <Referral />
         <EcoSection />
         <Timeline />
         <AreaMap />
