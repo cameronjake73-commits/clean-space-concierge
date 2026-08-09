@@ -33,15 +33,16 @@ export function ExitIntent() {
         >
           ✕
         </button>
-        <span className="eyebrow">Before you go…</span>
+        <span className="eyebrow">Before you go… 💙</span>
         <h3 className="mt-4 text-3xl leading-tight tracking-tight">
-          Your 5th clean is <span className="text-gradient italic">half price.</span>
+          Need a cleaner <span className="text-gradient italic">without the hassle?</span>
         </h3>
         <p className="mt-3 text-sm text-muted-foreground">
-          No codes. No catches. Just our way of saying thank you for trusting a local business.
+          Get your price and book your clean online in minutes. No deposit — you pay after your
+          clean.
         </p>
-        <a href="#calculator" onClick={() => setShow(false)} className="btn-primary mt-6 w-full">
-          Calculate my price →
+        <a href="#calculator" onClick={() => setShow(false)} className="btn-primary mt-6 w-full justify-center">
+          Get my price →
         </a>
         <button onClick={() => setShow(false)} className="mt-3 text-xs text-muted-foreground underline">
           No thanks
