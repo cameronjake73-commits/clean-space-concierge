@@ -1,11 +1,13 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Reveal } from "./Reveal";
 
-const AREAS = [
-  { name: "Chester", top: "40%", left: "35%", note: "Now taking bookings" },
-  { name: "Ellesmere Port", top: "22%", left: "30%", note: "Now taking bookings" },
+const AREAS: { name: string; top: string; left: string; note: string; to?: string }[] = [
+  { name: "Chester", top: "40%", left: "35%", note: "Now taking bookings", to: "/chester" },
+  { name: "Ellesmere Port", top: "22%", left: "30%", note: "Now taking bookings", to: "/ellesmere-port" },
   { name: "Cheshire", top: "58%", left: "58%", note: "Weekly, fortnightly & monthly" },
 ];
+
 
 
 export function AreaMap() {
