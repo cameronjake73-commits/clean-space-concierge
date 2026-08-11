@@ -10,7 +10,7 @@ const BADGES = [
 ];
 
 
-export function TrustBadges() {
+export function TrustBadges({ heading, intro }: { heading?: React.ReactNode; intro?: string } = {}) {
   return (
     <section className="py-20 sm:py-28">
       <div className="container-page">
@@ -18,17 +18,22 @@ export function TrustBadges() {
           <Reveal><span className="eyebrow">Why homeowners choose us</span></Reveal>
           <Reveal delay={80}>
             <h2 className="mt-4 text-[clamp(2rem,5vw,3.25rem)] tracking-tight">
-              Trust, built in from
-              <span className="text-gradient italic"> the very first clean.</span>
+              {heading ?? (
+                <>
+                  Trust, built in from
+                  <span className="text-gradient italic"> the very first clean.</span>
+                </>
+              )}
             </h2>
           </Reveal>
           <Reveal delay={140}>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              We're a new Cheshire business with old-fashioned standards — so we've made every part of
-              booking us feel safe, clear and easy.
+              {intro ??
+                "We're a new Cheshire business with old-fashioned standards — so we've made every part of booking us feel safe, clear and easy."}
             </p>
           </Reveal>
         </div>
+
 
         <div className="mx-auto mt-12 grid max-w-6xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {BADGES.map((b, i) => (

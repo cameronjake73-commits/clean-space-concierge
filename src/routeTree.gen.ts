@@ -14,7 +14,9 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as EllesmerePortRouteImport } from './routes/ellesmere-port'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ChesterRouteImport } from './routes/chester'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
@@ -44,9 +46,19 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EllesmerePortRoute = EllesmerePortRouteImport.update({
+  id: '/ellesmere-port',
+  path: '/ellesmere-port',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChesterRoute = ChesterRouteImport.update({
+  id: '/chester',
+  path: '/chester',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareersRoute = CareersRouteImport.update({
@@ -69,7 +81,9 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
+  '/chester': typeof ChesterRoute
   '/contact': typeof ContactRoute
+  '/ellesmere-port': typeof EllesmerePortRoute
   '/faq': typeof FaqRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
@@ -80,7 +94,9 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
+  '/chester': typeof ChesterRoute
   '/contact': typeof ContactRoute
+  '/ellesmere-port': typeof EllesmerePortRoute
   '/faq': typeof FaqRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
@@ -92,7 +108,9 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/careers': typeof CareersRoute
+  '/chester': typeof ChesterRoute
   '/contact': typeof ContactRoute
+  '/ellesmere-port': typeof EllesmerePortRoute
   '/faq': typeof FaqRoute
   '/privacy': typeof PrivacyRoute
   '/services': typeof ServicesRoute
@@ -105,7 +123,9 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/careers'
+    | '/chester'
     | '/contact'
+    | '/ellesmere-port'
     | '/faq'
     | '/privacy'
     | '/services'
@@ -116,7 +136,9 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/careers'
+    | '/chester'
     | '/contact'
+    | '/ellesmere-port'
     | '/faq'
     | '/privacy'
     | '/services'
@@ -127,7 +149,9 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/careers'
+    | '/chester'
     | '/contact'
+    | '/ellesmere-port'
     | '/faq'
     | '/privacy'
     | '/services'
@@ -139,7 +163,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   CareersRoute: typeof CareersRoute
+  ChesterRoute: typeof ChesterRoute
   ContactRoute: typeof ContactRoute
+  EllesmerePortRoute: typeof EllesmerePortRoute
   FaqRoute: typeof FaqRoute
   PrivacyRoute: typeof PrivacyRoute
   ServicesRoute: typeof ServicesRoute
@@ -184,11 +210,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ellesmere-port': {
+      id: '/ellesmere-port'
+      path: '/ellesmere-port'
+      fullPath: '/ellesmere-port'
+      preLoaderRoute: typeof EllesmerePortRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chester': {
+      id: '/chester'
+      path: '/chester'
+      fullPath: '/chester'
+      preLoaderRoute: typeof ChesterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/careers': {
@@ -219,7 +259,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   CareersRoute: CareersRoute,
+  ChesterRoute: ChesterRoute,
   ContactRoute: ContactRoute,
+  EllesmerePortRoute: EllesmerePortRoute,
   FaqRoute: FaqRoute,
   PrivacyRoute: PrivacyRoute,
   ServicesRoute: ServicesRoute,
@@ -229,13 +271,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

@@ -51,10 +51,11 @@ export function Footer() {
 
 
           <FooterCol title="Areas" items={[
-            { label: "Chester", to: "/contact" },
+            { label: "Chester", to: "/chester" },
             { label: "Cheshire", to: "/contact" },
-            { label: "Ellesmere Port", to: "/contact" },
+            { label: "Ellesmere Port", to: "/ellesmere-port" },
           ]} />
+
 
           <FooterCol title="Company" items={[
             { label: "About", to: "/about" },
