@@ -82,25 +82,45 @@ export function AreaMap() {
             </div>
 
             <div className="grid content-start gap-3">
-              {AREAS.map((a, i) => (
-                <button
-                  key={a.name}
-                  onMouseEnter={() => setActive(i)}
-                  onClick={() => setActive(i)}
-                  className={`surface-card flex items-center justify-between gap-3 px-5 py-4 text-left ${
-                    active === i ? "!border-primary/40 !shadow-lift" : ""
-                  }`}
-                >
-                  <div>
-                    <p className="font-display text-lg tracking-tight">{a.name}</p>
-                    <p className="text-xs text-muted-foreground">{a.note}</p>
-                  </div>
-                  <a href="https://calendly.com/cleanspaceuk/book" target="_blank" rel="noopener noreferrer" className="rounded-full bg-primary-soft px-3 py-1.5 text-xs font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground">
-                    Book →
+              {AREAS.map((a, i) => {
+                const cls = `surface-card flex items-center justify-between gap-3 px-5 py-4 text-left ${
+                  active === i ? "!border-primary/40 !shadow-lift" : ""
+                }`;
+                const inner = (
+                  <>
+                    <div>
+                      <p className="font-display text-lg tracking-tight">{a.name}</p>
+                      <p className="text-xs text-muted-foreground">{a.note}</p>
+                    </div>
+                    <span className="rounded-full bg-primary-soft px-3 py-1.5 text-xs font-semibold text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
+                      {a.to ? "View →" : "Book →"}
+                    </span>
+                  </>
+                );
+                return a.to ? (
+                  <Link
+                    key={a.name}
+                    to={a.to}
+                    onMouseEnter={() => setActive(i)}
+                    className={`group ${cls}`}
+                  >
+                    {inner}
+                  </Link>
+                ) : (
+                  <a
+                    key={a.name}
+                    href="https://calendly.com/cleanspaceuk/book"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onMouseEnter={() => setActive(i)}
+                    className={`group ${cls}`}
+                  >
+                    {inner}
                   </a>
-                </button>
-              ))}
+                );
+              })}
             </div>
+
           </div>
         </Reveal>
       </div>
