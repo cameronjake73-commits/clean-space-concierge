@@ -15,6 +15,7 @@ import { TrustBadges } from "@/components/site/TrustBadges";
 
 import { FAQ } from "@/components/site/FAQ";
 import { BookingCTA } from "@/components/site/BookingCTA";
+import { ReviewCTA } from "@/components/site/ReviewCTA";
 import { FloatingHelp } from "@/components/site/FloatingHelp";
 import { StickyCTA } from "@/components/site/StickyCTA";
 import { ExitIntent } from "@/components/site/ExitIntent";
@@ -52,6 +53,7 @@ function Home() {
 
         <FAQ limit={8} />
         <BookingCTA />
+        <ReviewCTA />
       </main>
       <Footer />
       <FloatingHelp />
