@@ -16,6 +16,6 @@ export default defineConfig({
   // don't run inside Netlify's own CI (e.g. an out-of-band deploy) silently fall
   // back to a Cloudflare Worker bundle, which Netlify can't run as a Function.
   nitro: {
-    preset: "netlify",
+    preset: "vercel",
   },
 });
